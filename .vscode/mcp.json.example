@@ -1,0 +1,20 @@
+{
+  "$schema": "https://aka.ms/vscode-mcp-config-schema",
+  "servers": {
+    "sentinel-upwind": {
+      "type": "http",
+      "url": "https://<your-tenant>.sentinel.microsoft.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:sentinel_token}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "sentinel_token",
+      "type": "promptString",
+      "description": "Sentinel bearer token. Get one with: az account get-access-token --resource https://sentinel.microsoft.com --query accessToken -o tsv",
+      "password": true
+    }
+  ]
+}
